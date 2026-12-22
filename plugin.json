@@ -1,0 +1,18 @@
+{
+  "name": "lceda-workbench",
+  "displayName": "LCEDA Pro Workbench",
+  "version": "1.0.0",
+  "description": "Interactive PCB and schematic workbench for JLCEDA Pro / EasyEDA Pro (.eprj3 / .epro2) with offline vector viewing, canvas annotations, component highlighting, and safe local CLI automation.",
+  "author": {
+    "name": "CarbonAnime",
+    "url": "https://github.com/CarbonAnime"
+  },
+  "homepage": "https://github.com/CarbonAnime/agy-lceda-workbench",
+  "repository": "https://github.com/CarbonAnime/agy-lceda-workbench",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 LCEDA 工作台并列出我最近的 PCB / 原理图工程",
+    "读取当前工程的画布批注与选中器件，给出修改方案",
+    "运行 DRC 检查，并在侧边栏刷新高亮受影响的器件"
+  ]
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="LCEDA Pro Workbench">
+  <defs>
+    <linearGradient id="pcb-fill" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#118A66"/>
+      <stop offset="100%" stop-color="#0A5C45"/>
+    </linearGradient>
+    <linearGradient id="gold-trace" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE06B"/>
+      <stop offset="55%" stop-color="#F0B929"/>
+      <stop offset="100%" stop-color="#CC9212"/>
+    </linearGradient>
+    <linearGradient id="ic-body" x1="46" y1="46" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A3B34"/>
+      <stop offset="100%" stop-color="#0D221E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded emerald PCB substrate with ~11% safe margin and crisp dual-theme rim -->
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="url(#pcb-fill)" stroke="#10B981" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="18" y="18" width="92" height="92" rx="18" stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Gold copper traces (exact 45-degree mitered bends, symmetric about 64,64) -->
+  <g stroke="url(#gold-trace)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 46V37L46 30H33"/>
+    <path d="M75 46V37L82 30H95"/>
+    <path d="M53 82V91L46 98H33"/>
+    <path d="M75 82V91L82 98H95"/>
+    <path d="M46 64H28"/>
+    <path d="M82 64H100"/>
+  </g>
+
+  <!-- Clean via pads (top-left and bottom-right) -->
+  <circle cx="33" cy="30" r="8" fill="#0B3D2F" stroke="url(#gold-trace)" stroke-width="3.5"/>
+  <circle cx="33" cy="30" r="3" fill="#05261D"/>
+
+  <circle cx="95" cy="98" r="8" fill="#0B3D2F" stroke="url(#gold-trace)" stroke-width="3.5"/>
+  <circle cx="95" cy="98" r="3" fill="#05261D"/>
+
+  <!-- Termination solder pads (top-right, bottom-left, left, right) -->
+  <circle cx="95" cy="30" r="4.5" fill="url(#gold-trace)"/>
+  <circle cx="33" cy="98" r="4.5" fill="url(#gold-trace)"/>
+  <circle cx="28" cy="64" r="4.5" fill="url(#gold-trace)"/>
+  <circle cx="100" cy="64" r="4.5" fill="url(#gold-trace)"/>
+
+  <!-- IC leads -->
+  <g fill="url(#gold-trace)">
+    <rect x="51" y="42" width="4" height="6" rx="1"/>
+    <rect x="62" y="42" width="4" height="6" rx="1"/>
+    <rect x="73" y="42" width="4" height="6" rx="1"/>
+    <rect x="51" y="80" width="4" height="6" rx="1"/>
+    <rect x="62" y="80" width="4" height="6" rx="1"/>
+    <rect x="73" y="80" width="4" height="6" rx="1"/>
+    <rect x="42" y="51" width="6" height="4" rx="1"/>
+    <rect x="42" y="62" width="6" height="4" rx="1"/>
+    <rect x="42" y="73" width="6" height="4" rx="1"/>
+    <rect x="80" y="51" width="6" height="4" rx="1"/>
+    <rect x="80" y="62" width="6" height="4" rx="1"/>
+    <rect x="80" y="73" width="6" height="4" rx="1"/>
+  </g>
+
+  <!-- Central geometric IC chip with cleanly separated inner die and pin-1 marker -->
+  <rect x="46" y="46" width="36" height="36" rx="7" fill="url(#ic-body)" stroke="url(#gold-trace)" stroke-width="2.5"/>
+  <rect x="56" y="56" width="16" height="16" rx="2.5" stroke="#6EE7B7" stroke-opacity="0.7" stroke-width="1.75"/>
+  <circle cx="51.5" cy="51.5" r="2" fill="#FDE06B"/>
+</svg>

@@ -1,0 +1,11 @@
+node_modules/
+ui/dist/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+tmp/
+.tmp/
+coverage/
+*.bak

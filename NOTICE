@@ -1,0 +1,80 @@
+agy-lceda-workbench
+Copyright 2026 CarbonAnime
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or depends on the following third-party software.
+Installed runtime plugin targets install only the Node.js runtime dependencies
+(@modelcontextprotocol/sdk and zod); browser UI dependencies and vendored
+sources below are compiled into the self-contained ui/dist/index.html bundle.
+
+-------------------------------------------------------------------------------
+1. easyeda-viewer (v0.7.17)
+   Repository : https://github.com/easyeda/easyeda-viewer
+   License    : Apache License, Version 2.0
+   Location   : vendor/easyeda-viewer/ (original LICENSE retained intact;
+                compiled into ui/dist/index.html in installed runtime targets)
+
+   Vendored rendering engine used to parse and display EasyEDA Pro / JLCEDA Pro
+   schematics, PCBs, panels, symbols, and footprints offline.
+
+-------------------------------------------------------------------------------
+2. @modelcontextprotocol/sdk (1.32.3, runtime dependency)
+   Repository : https://github.com/modelcontextprotocol/typescript-sdk
+   Copyright  : Copyright (c) Anthropic, PBC and contributors
+   License    : MIT License
+
+   Model Context Protocol TypeScript/Node.js SDK powering the local stdio MCP
+   server.
+
+-------------------------------------------------------------------------------
+3. zod (4.6.7 / package.json ^4.6.6, runtime dependency)
+   Repository : https://github.com/colinhacks/zod
+   Copyright  : Copyright (c) Colin McDonnell
+   License    : MIT License
+
+   Runtime schema validation library used by the MCP server.
+
+-------------------------------------------------------------------------------
+4. LeaferJS (leafer-ui 1.12.4, build-time UI dependency bundled into ui/dist/index.html)
+   Repository : https://github.com/leaferjs/leafer-ui
+   Copyright  : Copyright (c) Chao (Leafer) Wan
+   License    : MIT License
+
+   2D canvas graphics engine powering interactive pan, zoom, selection, and
+   layer rendering inside the embedded workbench viewer.
+
+-------------------------------------------------------------------------------
+5. fflate (0.8.4, build-time UI dependency bundled into ui/dist/index.html)
+   Repository : https://github.com/101arrowz/fflate
+   Copyright  : Copyright (c) Arjun Barrett
+   License    : MIT License
+
+   High-speed compression and decompression library used for chunked gzip
+   project transfer and archive decoding inside the MCP App UI.
+
+-------------------------------------------------------------------------------
+6. @modelcontextprotocol/ext-apps (1.7.5, build-time UI dependency bundled into ui/dist/index.html)
+   Repository : https://github.com/modelcontextprotocol/ext-apps
+   Copyright  : Copyright (c) Olivier Chafik and contributors
+   License    : MIT License / Apache License, Version 2.0
+
+   MCP Apps protocol helpers for hosting interactive single-file HTML views
+   inside Antigravity.
+
+-------------------------------------------------------------------------------
+7. Lucide Icons & Feather Icons (inline SVG paths in ui/src/icons.ts and
+   vendor/easyeda-viewer/src/ui/icons.ts, bundled into ui/dist/index.html)
+   Repository : https://github.com/lucide-icons/lucide
+                https://github.com/feathericons/feather
+   Copyright  : Copyright (c) 2026 Lucide Icons and Contributors (ISC License)
+                Copyright (c) 2013-present Cole Bemis (MIT License, Feather Icons)
+   License    : ISC License / MIT License
+
+   Inline SVG icon geometry used in the workbench and embedded viewer toolbars.
+
+-------------------------------------------------------------------------------
+Trademark Notice:
+EasyEDA, JLCEDA, and 嘉立创EDA are trademarks or product names of their
+respective owners. This project is an independent community integration and is
+not officially affiliated with or endorsed by EasyEDA or JLCPCB.

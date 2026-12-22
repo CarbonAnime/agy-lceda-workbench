@@ -1,0 +1,36 @@
+{
+  "name": "agy-lceda-workbench",
+  "version": "1.0.0",
+  "description": "Antigravity MCP App visual PCB & schematic workbench for JLCEDA Pro / EasyEDA Pro (.eprj3 / .epro2) with live viewer, annotations, and CLI automation bridge.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CarbonAnime/agy-lceda-workbench.git"
+  },
+  "scripts": {
+    "dev:ui": "vite",
+    "build:ui": "tsc --noEmit && vite build",
+    "build": "npm run build:ui",
+    "check:server": "node --check server/index.mjs && node --check server/project-loader.mjs && node --check server/cli-bridge.mjs && node --check server/annotation-store.mjs && node --check server/watcher.mjs",
+    "check:ui": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "start": "node server/index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.0",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@types/node": "^22.13.0",
+    "fflate": "^0.8.2",
+    "leafer-ui": "^1.9.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.1.0"
+  }
+}
