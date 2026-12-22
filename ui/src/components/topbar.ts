@@ -18,7 +18,6 @@ export interface TopbarCallbacks {
   onOpenDocument(nodeId: string): void;
   onReloadChanged(): void;
   onToggleAutoRefresh(enabled: boolean): void;
-  onFit(): void;
   onExport(format: 'png' | 'svg'): void;
   onToggleLang(): void;
   onToggleTheme(): void;
@@ -56,7 +55,6 @@ export class TopbarView {
   private autoRefreshLabel: HTMLElement;
   private layerBtn: HTMLButtonElement;
   private layerMenu: HTMLElement;
-  private fitBtn: HTMLButtonElement;
   private exportBtn: HTMLButtonElement;
   private exportMenu: HTMLElement;
   private langBtn: HTMLButtonElement;
@@ -178,11 +176,6 @@ export class TopbarView {
     this.layerMenu = el('div', 'wb-popover wb-layer-menu wb-hidden');
     layerWrap.append(this.layerBtn, this.layerMenu);
 
-    this.fitBtn = el('button', 'wb-btn wb-btn-ghost wb-btn-icon wb-tb-fit');
-    this.fitBtn.type = 'button';
-    setSvg(this.fitBtn, wbIcon('fit', 15));
-    this.fitBtn.addEventListener('click', () => this.cb.onFit());
-
     const exportWrap = el('div', 'wb-pop-wrap');
     this.exportBtn = el('button', 'wb-btn wb-btn-ghost wb-btn-icon');
     this.exportBtn.type = 'button';
@@ -212,7 +205,6 @@ export class TopbarView {
 
     right.append(
       layerWrap,
-      this.fitBtn,
       exportWrap,
       el('span', 'wb-tb-sep'),
       this.langBtn,
@@ -474,11 +466,9 @@ export class TopbarView {
 
   private renderQuickActions(): void {
     setIconTip(this.layerBtn, tr('layersFilter'));
-    setIconTip(this.fitBtn, tr('fitView'));
     setIconTip(this.exportBtn, tr('exportImage'));
     const disabled = !this.activeDocId;
     this.layerBtn.disabled = disabled;
-    this.fitBtn.disabled = disabled;
     this.exportBtn.disabled = disabled;
   }
 

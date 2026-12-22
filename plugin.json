@@ -1,7 +1,7 @@
 {
   "name": "lceda-workbench",
   "displayName": "LCEDA Pro Workbench",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Interactive PCB and schematic workbench for JLCEDA Pro / EasyEDA Pro (.eprj3 / .epro2) with offline vector viewing, canvas annotations, component highlighting, and safe local CLI automation.",
   "author": {
     "name": "CarbonAnime",

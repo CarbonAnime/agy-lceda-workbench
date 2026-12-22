@@ -5,6 +5,14 @@ All notable changes to `agy-lceda-workbench` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-23
+
+### Fixed
+- Eliminated overlap between the Workbench welcome view and upstream `easyeda-viewer` chrome (`.ev-welcome` dropzone, `.ev-toolbar`, `.ev-status`, and `.ev-float-right`) under transparent/glass Antigravity host themes (such as Wallpaper Prism).
+- Added opaque base-color compositing (`--wb-bg-solid`, `--wb-surface-solid`, `--wb-surface-2-solid`) for the welcome screen, topbar, popovers, inspector drawer, loading overlay, toasts, and floating annotation controls so translucent host CSS variables never cause canvas bleed-through.
+- Removed redundant UI elements: upstream `.ev-welcome`, floating `.ev-float-right` toolbar toggle, duplicate topbar Fit View button (`.wb-tb-fit`), and stray leading `.ev-sep` divider in the canvas sub-toolbar.
+- Isolated `.wb-topbar` (`z-index: 90`) above `.wb-workspace` (`z-index: 1`) so topbar popovers always layer cleanly over `.ann-add-menu-popup`, and collapsed the floating left document tree by default below `960px` so side panes open unobstructed.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added

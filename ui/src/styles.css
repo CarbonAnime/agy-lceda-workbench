@@ -8,6 +8,10 @@ html[data-theme="light"] {
   --wb-font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --wb-font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
+  --wb-bg-solid: #f4f6f8;
+  --wb-surface-solid: #ffffff;
+  --wb-surface-2-solid: #eff2f6;
+
   --wb-bg: #f4f6f8;
   --wb-surface: #ffffff;
   --wb-surface-2: #eff2f6;
@@ -50,6 +54,10 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
+  --wb-bg-solid: #0d1117;
+  --wb-surface-solid: #141a22;
+  --wb-surface-2-solid: #1b222e;
+
   --wb-bg: #0d1117;
   --wb-surface: #141a22;
   --wb-surface-2: #1b222e;
@@ -122,7 +130,7 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--wb-bg);
+  background: linear-gradient(var(--wb-bg), var(--wb-bg)), var(--wb-bg-solid);
   color: var(--wb-text);
   font-family: var(--wb-font-sans);
   font-size: 12.5px;
@@ -204,11 +212,12 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--wb-bg);
+  background: linear-gradient(var(--wb-bg), var(--wb-bg)), var(--wb-bg-solid);
 }
 
 .wb-workspace {
   position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
@@ -233,17 +242,27 @@ body,
   position: relative;
 }
 
+/* While Welcome Empty State is active, hide all viewer chrome/canvas cleanly without
+   collapsing layout dimensions (so Leafer keeps valid viewport size for initial fit)
+   while keeping .ev-drop-mask visible for drag-and-drop onto the welcome screen. */
+.wb-stage.wb-empty-active .wb-viewer-host .ev-shell > :not(.ev-drop-mask),
+.wb-stage:has(> .wb-empty:not(.wb-hidden)) .wb-viewer-host .ev-shell > :not(.ev-drop-mask) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 /* ---------- Top Studio Bar (44px) ---------- */
 .wb-topbar {
+  position: relative;
   height: var(--wb-topbar-h);
   flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 0 10px;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border-bottom: 1px solid var(--wb-border);
-  z-index: 40;
+  z-index: 90;
   user-select: none;
 }
 
@@ -688,7 +707,7 @@ body,
   position: absolute;
   top: calc(100% + 6px);
   z-index: 90;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px solid var(--wb-border-strong);
   border-radius: var(--wb-r-md);
   box-shadow: var(--wb-shadow-md);
@@ -943,11 +962,11 @@ body,
 .wb-load-overlay {
   position: absolute;
   inset: 0;
-  z-index: 50;
+  z-index: 55;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--wb-bg) 78%, transparent);
+  background: color-mix(in srgb, var(--wb-bg-solid) 78%, transparent);
   backdrop-filter: blur(4px);
 }
 
@@ -959,7 +978,7 @@ body,
 .wb-load-card {
   width: min(350px, 88vw);
   padding: 18px 20px;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px solid var(--wb-border-strong);
   border-radius: var(--wb-r-lg);
   box-shadow: var(--wb-shadow-md);
@@ -1023,12 +1042,13 @@ body,
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 36px 24px 48px;
-  background-color: var(--wb-bg);
+  padding: 32px 24px 48px;
+  background-color: var(--wb-bg-solid);
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--wb-border) 42%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--wb-border) 42%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(to bottom, color-mix(in srgb, var(--wb-border) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(var(--wb-bg), var(--wb-bg));
+  background-size: 28px 28px, 28px 28px, 100% 100%;
 }
 
 .wb-empty-inner {
@@ -1044,7 +1064,7 @@ body,
   align-items: flex-start;
   gap: 10px;
   padding: 24px 26px;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px solid var(--wb-border);
   border-radius: var(--wb-r-lg);
   box-shadow: var(--wb-shadow-sm);
@@ -1093,7 +1113,7 @@ body,
   display: flex;
   gap: 8px;
   padding: 10px;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px solid var(--wb-border);
   border-radius: var(--wb-r-md);
   box-shadow: var(--wb-shadow-sm);
@@ -1130,7 +1150,7 @@ body,
   gap: 8px;
   padding: 14px 15px;
   text-align: left;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px solid var(--wb-border);
   border-radius: var(--wb-r-md);
   color: var(--wb-text);
@@ -1188,7 +1208,7 @@ body,
   grid-column: 1 / -1;
   padding: 24px 18px;
   text-align: center;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px dashed var(--wb-border-strong);
   border-radius: var(--wb-r-md);
   color: var(--wb-text-dim);
@@ -1199,7 +1219,7 @@ body,
 .wb-empty-drop {
   padding: 10px 14px;
   border-radius: var(--wb-r-md);
-  background: var(--wb-surface-2);
+  background: linear-gradient(var(--wb-surface-2), var(--wb-surface-2)), var(--wb-surface-2-solid);
   border: 1px solid var(--wb-border);
   font-size: 11.5px;
   color: var(--wb-text-dim);
@@ -1212,10 +1232,10 @@ body,
   flex: none;
   display: flex;
   flex-direction: column;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border-left: 1px solid var(--wb-border);
   min-height: 0;
-  z-index: 38;
+  z-index: 42;
 }
 
 .wb-drawer-backdrop {
@@ -1229,7 +1249,7 @@ body,
   gap: 4px;
   padding: 6px 8px;
   border-bottom: 1px solid var(--wb-border);
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   flex: none;
 }
 
@@ -1299,7 +1319,7 @@ body,
   flex: none;
   padding: 10px;
   border-top: 1px solid var(--wb-border);
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1794,7 +1814,7 @@ body,
   gap: 8px;
   padding: 8px 12px;
   border-radius: var(--wb-r-md);
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border: 1px solid var(--wb-border-strong);
   box-shadow: var(--wb-shadow-md);
   color: var(--wb-text);
@@ -1888,8 +1908,10 @@ body,
   --ev-shadow: var(--wb-shadow-md);
 }
 
-/* Eliminate duplicate .ev-right sidebar; float ONLY .ann-editor above .wb-drawer (#16 #1) */
-.wb-viewer-host .ev-float-right [data-act="panelR"],
+/* Eliminate duplicate upstream welcome dropzone, right float toggles, and .ev-right sidebar;
+   float ONLY .ann-editor above the canvas (#16 #1). */
+.wb-viewer-host .ev-welcome,
+.wb-viewer-host .ev-float-right,
 .wb-viewer-host .ev-resize[data-side="right"],
 .wb-viewer-host .ev-right:not(:has(.ann-editor:not([hidden]))) {
   display: none !important;
@@ -1906,8 +1928,15 @@ body,
   border: 1px solid var(--wb-border-strong);
   border-radius: var(--wb-r-md);
   box-shadow: var(--wb-shadow-md);
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   overflow: hidden;
+}
+
+.wb-viewer-host .ann-add-menu-popup,
+.wb-viewer-host .ev-drop-pill,
+.wb-viewer-host .ev-loading-box,
+.wb-viewer-host .ev-right .ann-editor {
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
 }
 
 .wb-viewer-host .ev-right:has(.ann-editor:not([hidden])) > :not(.ann-panel),
@@ -2000,14 +2029,14 @@ html[data-theme="light"] .wb-viewer-host .ev-shell .ev-left .ev-search {
   min-height: 34px;
   padding: 3px 10px;
   gap: 2px;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border-bottom: 1px solid var(--wb-border);
 }
 
 .wb-viewer-host .ev-toolbar .ev-brand,
 .wb-viewer-host .ev-toolbar [data-act="files"],
 .wb-viewer-host .ev-toolbar [data-act="folder"],
-.wb-viewer-host .ev-toolbar > .ev-sep:first-of-type,
+.wb-viewer-host .ev-toolbar > [data-act="folder"] + .ev-sep,
 .wb-viewer-host .ev-toolbar .ev-title,
 .wb-viewer-host .ev-toolbar [data-act="lang"],
 .wb-viewer-host .ev-toolbar [data-act="theme"] {
@@ -2038,7 +2067,7 @@ html[data-theme="light"] .wb-viewer-host .ev-shell .ev-left .ev-search {
   padding: 3px 10px;
   font-size: 11px;
   gap: 14px;
-  background: var(--wb-surface);
+  background: linear-gradient(var(--wb-surface), var(--wb-surface)), var(--wb-surface-solid);
   border-top: 1px solid var(--wb-border);
 }
 
@@ -2083,12 +2112,12 @@ html[data-theme="light"] .wb-viewer-host .ev-shell .ev-left .ev-search {
     box-shadow: var(--wb-shadow-md);
   }
 
-  .wb-workspace.wb-drawer-open:not(:has(.wb-empty:not(.wb-hidden))) .wb-drawer-backdrop {
+  .wb-workspace.wb-drawer-open .wb-drawer-backdrop {
     display: block;
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.28);
-    z-index: 32;
+    background: rgba(0, 0, 0, 0.32);
+    z-index: 38;
   }
 }
 
@@ -2122,7 +2151,6 @@ html[data-theme="light"] .wb-viewer-host .ev-shell .ev-left .ev-search {
 
   .wb-proj-trigger .wb-kind-badge,
   .wb-reload-auto,
-  .wb-tb-fit,
   .wb-btn-lang {
     display: none;
   }

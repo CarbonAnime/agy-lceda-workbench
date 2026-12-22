@@ -180,7 +180,7 @@ export class EmptyStateView {
       }
     }
 
-    this.dropHintEl.classList.toggle('wb-hidden', !this.standalone);
+    this.dropHintEl.classList.remove('wb-hidden');
     this.dropHintEl.textContent = tr('emptyDropHint');
   }
 }

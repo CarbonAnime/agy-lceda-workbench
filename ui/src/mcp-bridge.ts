@@ -87,7 +87,7 @@ export class McpBridge {
     }
 
     const app = new App(
-      { name: 'lceda-workbench', version: '1.0.0' },
+      { name: 'lceda-workbench', version: '1.0.1' },
       {},
       { autoResize: false },
     );

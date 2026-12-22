@@ -1,6 +1,6 @@
 {
   "name": "agy-lceda-workbench",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Antigravity MCP App visual PCB & schematic workbench for JLCEDA Pro / EasyEDA Pro (.eprj3 / .epro2) with live viewer, annotations, and CLI automation bridge.",
   "type": "module",
   "license": "Apache-2.0",

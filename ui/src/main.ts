@@ -243,7 +243,6 @@ class WorkbenchApp {
         this.autoRefresh = enabled;
         if (enabled && this.diskChanged) void this.reloadActiveProject(true);
       },
-      onFit: () => this.viewer.fit(),
       onExport: (format) => void this.exportActiveCanvas(format),
       onToggleLang: () => this.toggleLang(),
       onToggleTheme: () => this.toggleThemeManual(),
@@ -301,12 +300,14 @@ class WorkbenchApp {
     this.drawerBackdrop.addEventListener('click', () => this.setDrawerOpen(false));
 
     this.stageEl.append(this.noticeBar, this.viewerHost, this.emptyState.element, this.loadOverlay);
+    this.setEmptyStateVisible(true);
     this.workspaceEl.append(this.stageEl, this.drawerBackdrop, this.drawer.element);
     this.shellEl.append(this.topbar.element, this.workspaceEl);
     clearEl(this.root);
     this.root.append(this.shellEl);
 
-    // Mount easyeda-viewer cleanly; keep floating left tree closed on < 680px side panes (#16 #15).
+    // Mount easyeda-viewer cleanly; keep floating left tree collapsed on side-pane widths (< 960px)
+    // so PCB/schematic canvas opens unobstructed edge-to-edge.
     this.viewer = createViewer(this.viewerHost, {
       theme: this.theme,
       lang: this.lang,
@@ -314,7 +315,7 @@ class WorkbenchApp {
         logo: false,
         open: false,
         toolbar: true,
-        left: window.innerWidth >= 680,
+        left: window.innerWidth >= 960,
         right: false,
         status: true,
         annotations: true,
@@ -452,6 +453,11 @@ class WorkbenchApp {
     }
   }
 
+  private setEmptyStateVisible(visible: boolean): void {
+    this.emptyState.setVisible(visible);
+    this.stageEl.classList.toggle('wb-empty-active', visible);
+  }
+
   private handleViewerLoaded(model: ProjectModel): void {
     // Direct drag-and-drop / local viewer load (not triggered by MCP openProject).
     if (!this.loading) {
@@ -465,13 +471,13 @@ class WorkbenchApp {
       this.diskChanged = false;
       this.saveState = 'idle';
       this.snapshot = this.viewer.annotations.exportAnnotations();
-      this.emptyState.setVisible(false);
+      this.setEmptyStateVisible(false);
       this.maybeAutoOpenDrawerOnFirstProject();
       this.syncDocsFromViewer();
       this.syncUi();
       return;
     }
-    this.emptyState.setVisible(false);
+    this.setEmptyStateVisible(false);
     this.syncDocsFromViewer();
   }
 
@@ -524,7 +530,7 @@ class WorkbenchApp {
       this.selection = null;
       this.snapshot = this.viewer.annotations.exportAnnotations();
       this.saveState = 'idle';
-      this.emptyState.setVisible(false);
+      this.setEmptyStateVisible(false);
       this.maybeAutoOpenDrawerOnFirstProject();
       this.syncDocsFromViewer();
       this.syncUi();
@@ -728,7 +734,7 @@ class WorkbenchApp {
                 ? 'saved'
                 : 'idle';
 
-          this.emptyState.setVisible(false);
+          this.setEmptyStateVisible(false);
           this.syncDocsFromViewer();
 
           if (opts.preferredDocTitle || opts.preferredDocType) {

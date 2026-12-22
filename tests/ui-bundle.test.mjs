@@ -246,6 +246,25 @@ describe('plugin bundle & hygiene checks', () => {
         `ui/dist/index.html is missing required MCP App wire token: ${token}`,
       );
     }
+
+    // Regression guard: prevent overlap between Workbench empty state and upstream viewer chrome
+    // under translucent/glass host themes (e.g. Wallpaper Prism) and eliminate duplicate controls.
+    for (const cssToken of [
+      'wb-empty-active',
+      '.ev-welcome',
+      '.ev-float-right',
+      '--wb-surface-solid',
+      '--wb-bg-solid',
+    ]) {
+      assert.ok(
+        html.includes(cssToken),
+        `ui/dist/index.html is missing required anti-overlap CSS token: ${cssToken}`,
+      );
+    }
+    assert.ok(
+      !html.includes('wb-tb-fit'),
+      'ui/dist/index.html must not contain duplicate topbar fit button (.wb-tb-fit)',
+    );
   });
 
   it('scans ALL git-tracked files for leaked personal paths or API secrets', () => {
